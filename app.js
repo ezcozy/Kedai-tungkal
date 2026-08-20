@@ -393,33 +393,33 @@ function screenTransferAmount(){
 /* ============ BILLS / PPOB ============ */
 var BILL_CATEGORIES = {
   listrik: {label:"Listrik PLN", ic:"⚡", providers:[
-    {name:"PLN Prabayar (Token)", logo:"assets/logos/pln.svg"},
-    {name:"PLN Pascabayar", logo:"assets/logos/pln.svg"}
+    {name:"PLN Prabayar (Token)", logo:"assets/logos/pln.png"},
+    {name:"PLN Pascabayar", logo:"assets/logos/pln.png"}
   ], inputLabel:"ID Pelanggan / No. Meter", fee:2500},
   air: {label:"Air / PDAM", ic:"💧", providers:[
-    {name:"PDAM Tirta Tungkal", logo:"assets/logos/pdam.svg"},
-    {name:"PDAM Kota Jambi", logo:"assets/logos/pdam.svg"}
+    {name:"PDAM Tirta Tungkal", logo:"assets/logos/pdam.png"},
+    {name:"PDAM Kota Jambi", logo:"assets/logos/pdam.png"}
   ], inputLabel:"Nomor Pelanggan PDAM", fee:2000},
   pulsa: {label:"Pulsa & Data", ic:"📶", providers:[
-    {name:"Telkomsel", logo:"assets/logos/telkomsel.svg"},
-    {name:"Indosat Ooredoo", logo:"assets/logos/indosat.svg"},
-    {name:"XL Axiata", logo:"assets/logos/xl.svg"},
-    {name:"Tri (3)", logo:"assets/logos/tri.svg"},
-    {name:"Smartfren", logo:"assets/logos/smartfren.svg"}
+    {name:"Telkomsel", logo:"assets/logos/telkomsel.png"},
+    {name:"Indosat Ooredoo", logo:"assets/logos/indosat.png"},
+    {name:"XL Axiata", logo:"assets/logos/xl.png"},
+    {name:"Tri (3)", logo:"assets/logos/tri.png"},
+    {name:"Smartfren", logo:"assets/logos/smartfren.png"}
   ], inputLabel:"Nomor HP", fee:1000},
   cicilan: {label:"Cicilan / Kredit", ic:"🏍️", providers:[
-    {name:"Adira Finance", logo:"assets/logos/adira.svg"},
-    {name:"FIF Group", logo:"assets/logos/fif.svg"},
+    {name:"Adira Finance", logo:"assets/logos/adira.png"},
+    {name:"FIF Group", logo:"assets/logos/fif.png"},
     {name:"Mandiri Tunas Finance", logo:"assets/logos/mtf.svg"},
     {name:"BAF (Bussan Auto Finance)", logo:"assets/logos/baf.svg"}
   ], inputLabel:"Nomor Kontrak / Perjanjian", fee:3000},
   bpjs: {label:"BPJS Kesehatan", ic:"🛡️", providers:[
-    {name:"BPJS Kesehatan Keluarga", logo:"assets/logos/bpjs.svg"}
+    {name:"BPJS Kesehatan Keluarga", logo:"assets/logos/bpjs.png"}
   ], inputLabel:"Nomor Kartu BPJS", fee:2500},
   tv: {label:"TV Kabel & Internet", ic:"📺", providers:[
-    {name:"Indihome", logo:"assets/logos/indihome.svg"},
+    {name:"Indihome", logo:"assets/logos/indihome.png"},
     {name:"MNC Play", logo:"assets/logos/mnc.svg"},
-    {name:"First Media", logo:"assets/logos/firstmedia.svg"},
+    {name:"First Media", logo:"assets/logos/firstmedia.png"},
     {name:"Transvision", logo:"assets/logos/transvision.svg"}
   ], inputLabel:"Nomor Pelanggan", fee:2500}
 };
