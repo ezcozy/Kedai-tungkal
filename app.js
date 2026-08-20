@@ -392,12 +392,36 @@ function screenTransferAmount(){
 
 /* ============ BILLS / PPOB ============ */
 var BILL_CATEGORIES = {
-  listrik: {label:"Listrik PLN", ic:"⚡", providers:["PLN Prabayar (Token)","PLN Pascabayar"], inputLabel:"ID Pelanggan / No. Meter", fee:2500},
-  air: {label:"Air / PDAM", ic:"💧", providers:["PDAM Tirta Tungkal","PDAM Kota Jambi"], inputLabel:"Nomor Pelanggan PDAM", fee:2000},
-  pulsa: {label:"Pulsa & Data", ic:"📶", providers:["Telkomsel","Indosat Ooredoo","XL Axiata","Tri (3)","Smartfren"], inputLabel:"Nomor HP", fee:1000},
-  cicilan: {label:"Cicilan / Kredit", ic:"🏍️", providers:["Adira Finance","FIF Group","Mandiri Tunas Finance","BAF (Bussan Auto Finance)"], inputLabel:"Nomor Kontrak / Perjanjian", fee:3000},
-  bpjs: {label:"BPJS Kesehatan", ic:"🛡️", providers:["BPJS Kesehatan Keluarga"], inputLabel:"Nomor Kartu BPJS", fee:2500},
-  tv: {label:"TV Kabel & Internet", ic:"📺", providers:["Indihome","MNC Play","First Media","Transvision"], inputLabel:"Nomor Pelanggan", fee:2500}
+  listrik: {label:"Listrik PLN", ic:"⚡", providers:[
+    {name:"PLN Prabayar (Token)", bg:"#f8d227", fg:"#0b3d91", initials:"PLN"},
+    {name:"PLN Pascabayar", bg:"#f8d227", fg:"#0b3d91", initials:"PLN"}
+  ], inputLabel:"ID Pelanggan / No. Meter", fee:2500},
+  air: {label:"Air / PDAM", ic:"💧", providers:[
+    {name:"PDAM Tirta Tungkal", bg:"#0d7bf7", fg:"#ffffff", initials:"PDAM"},
+    {name:"PDAM Kota Jambi", bg:"#0d7bf7", fg:"#ffffff", initials:"PDAM"}
+  ], inputLabel:"Nomor Pelanggan PDAM", fee:2000},
+  pulsa: {label:"Pulsa & Data", ic:"📶", providers:[
+    {name:"Telkomsel", bg:"#e5252a", fg:"#ffffff", initials:"TSEL"},
+    {name:"Indosat Ooredoo", bg:"#ffe000", fg:"#e5252a", initials:"ISAT"},
+    {name:"XL Axiata", bg:"#0072bc", fg:"#ffffff", initials:"XL"},
+    {name:"Tri (3)", bg:"#6f2c91", fg:"#ffffff", initials:"3"},
+    {name:"Smartfren", bg:"#ee2f7d", fg:"#ffffff", initials:"SF"}
+  ], inputLabel:"Nomor HP", fee:1000},
+  cicilan: {label:"Cicilan / Kredit", ic:"🏍️", providers:[
+    {name:"Adira Finance", bg:"#00954c", fg:"#ffffff", initials:"ADR"},
+    {name:"FIF Group", bg:"#f7941e", fg:"#ffffff", initials:"FIF"},
+    {name:"Mandiri Tunas Finance", bg:"#003d79", fg:"#ffffff", initials:"MTF"},
+    {name:"BAF (Bussan Auto Finance)", bg:"#e30613", fg:"#ffffff", initials:"BAF"}
+  ], inputLabel:"Nomor Kontrak / Perjanjian", fee:3000},
+  bpjs: {label:"BPJS Kesehatan", ic:"🛡️", providers:[
+    {name:"BPJS Kesehatan Keluarga", bg:"#00954c", fg:"#ffffff", initials:"BPJS"}
+  ], inputLabel:"Nomor Kartu BPJS", fee:2500},
+  tv: {label:"TV Kabel & Internet", ic:"📺", providers:[
+    {name:"Indihome", bg:"#e2001a", fg:"#ffffff", initials:"IH"},
+    {name:"MNC Play", bg:"#003399", fg:"#ffffff", initials:"MNC"},
+    {name:"First Media", bg:"#00a651", fg:"#ffffff", initials:"FM"},
+    {name:"Transvision", bg:"#f7941e", fg:"#ffffff", initials:"TV"}
+  ], inputLabel:"Nomor Pelanggan", fee:2500}
 };
 
 function openBillsCategory(cat){
@@ -416,7 +440,7 @@ function screenBillsHub(){
     );
   }).join("");
   return (
-    '<div class="topbar on-primary"><h1>Bayar & Beli</h1></div>' +
+    '<div class="topbar on-primary"><button class="back-btn" onclick="go(\'home\')">←</button><h1>Bayar & Beli</h1></div>' +
     '<div class="page-pad">' + rows + '</div>'
   );
 }
@@ -425,7 +449,7 @@ function screenBillsProvider(){
   var cat = BILL_CATEGORIES[UI.flow.cat];
   if(!cat) return screenBillsHub();
   var rows = cat.providers.map(function(p){
-    return '<div class="category-row" onclick="pickBillProvider(\'' + p.replace(/'/g,"\\'") + '\')"><div class="ic" style="background:var(--primary-light);color:var(--primary);">' + cat.ic + '</div><div class="info"><strong>' + p + '</strong></div><div class="chev">›</div></div>';
+    return '<div class="category-row" onclick="pickBillProvider(\'' + p.name.replace(/'/g,"\\'") + '\')"><div class="ic" style="background:' + p.bg + ';color:' + p.fg + ';font-size:11.5px;font-weight:800;letter-spacing:.02em;">' + p.initials + '</div><div class="info"><strong>' + p.name + '</strong></div><div class="chev">›</div></div>';
   }).join("");
   return (
     '<div class="topbar on-primary"><button class="back-btn" onclick="go(\'billsHub\')">←</button><h1>' + cat.label + '</h1></div>' +
@@ -522,7 +546,7 @@ function screenSuccess(){
 function screenHistory(){
   var rows = S.tx.length ? S.tx.map(txRowHtml).join("") : emptyTxHtml();
   return (
-    '<div class="topbar on-primary"><h1>Riwayat Transaksi</h1></div>' +
+    '<div class="topbar on-primary"><button class="back-btn" onclick="go(\'home\')">←</button><h1>Riwayat Transaksi</h1></div>' +
     '<div style="padding-top:14px;">' + rows + '</div>'
   );
 }
@@ -542,7 +566,7 @@ function screenProfile(){
     return '<div class="profile-row" onclick="toast(\'Fitur ' + it.label + ' — segera hadir\')"><div class="ic">' + it.ic + '</div><span>' + it.label + '</span><div class="chev">›</div></div>';
   }).join("");
   return (
-    '<div class="topbar on-primary"><h1>Akun Saya</h1></div>' +
+    '<div class="topbar on-primary"><button class="back-btn" onclick="go(\'home\')">←</button><h1>Akun Saya</h1></div>' +
     '<div class="page-pad">' +
       '<div style="text-align:center;padding:14px 0 24px;">' +
         '<div class="avatar-lg">' + initials + '</div>' +
