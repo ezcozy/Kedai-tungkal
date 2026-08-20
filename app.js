@@ -393,34 +393,34 @@ function screenTransferAmount(){
 /* ============ BILLS / PPOB ============ */
 var BILL_CATEGORIES = {
   listrik: {label:"Listrik PLN", ic:"⚡", providers:[
-    {name:"PLN Prabayar (Token)", bg:"#f8d227", fg:"#0b3d91", initials:"PLN"},
-    {name:"PLN Pascabayar", bg:"#f8d227", fg:"#0b3d91", initials:"PLN"}
+    {name:"PLN Prabayar (Token)", logo:"assets/logos/pln.svg"},
+    {name:"PLN Pascabayar", logo:"assets/logos/pln.svg"}
   ], inputLabel:"ID Pelanggan / No. Meter", fee:2500},
   air: {label:"Air / PDAM", ic:"💧", providers:[
-    {name:"PDAM Tirta Tungkal", bg:"#0d7bf7", fg:"#ffffff", initials:"PDAM"},
-    {name:"PDAM Kota Jambi", bg:"#0d7bf7", fg:"#ffffff", initials:"PDAM"}
+    {name:"PDAM Tirta Tungkal", logo:"assets/logos/pdam.svg"},
+    {name:"PDAM Kota Jambi", logo:"assets/logos/pdam.svg"}
   ], inputLabel:"Nomor Pelanggan PDAM", fee:2000},
   pulsa: {label:"Pulsa & Data", ic:"📶", providers:[
-    {name:"Telkomsel", bg:"#e5252a", fg:"#ffffff", initials:"TSEL"},
-    {name:"Indosat Ooredoo", bg:"#ffe000", fg:"#e5252a", initials:"ISAT"},
-    {name:"XL Axiata", bg:"#0072bc", fg:"#ffffff", initials:"XL"},
-    {name:"Tri (3)", bg:"#6f2c91", fg:"#ffffff", initials:"3"},
-    {name:"Smartfren", bg:"#ee2f7d", fg:"#ffffff", initials:"SF"}
+    {name:"Telkomsel", logo:"assets/logos/telkomsel.svg"},
+    {name:"Indosat Ooredoo", logo:"assets/logos/indosat.svg"},
+    {name:"XL Axiata", logo:"assets/logos/xl.svg"},
+    {name:"Tri (3)", logo:"assets/logos/tri.svg"},
+    {name:"Smartfren", logo:"assets/logos/smartfren.svg"}
   ], inputLabel:"Nomor HP", fee:1000},
   cicilan: {label:"Cicilan / Kredit", ic:"🏍️", providers:[
-    {name:"Adira Finance", bg:"#00954c", fg:"#ffffff", initials:"ADR"},
-    {name:"FIF Group", bg:"#f7941e", fg:"#ffffff", initials:"FIF"},
-    {name:"Mandiri Tunas Finance", bg:"#003d79", fg:"#ffffff", initials:"MTF"},
-    {name:"BAF (Bussan Auto Finance)", bg:"#e30613", fg:"#ffffff", initials:"BAF"}
+    {name:"Adira Finance", logo:"assets/logos/adira.svg"},
+    {name:"FIF Group", logo:"assets/logos/fif.svg"},
+    {name:"Mandiri Tunas Finance", logo:"assets/logos/mtf.svg"},
+    {name:"BAF (Bussan Auto Finance)", logo:"assets/logos/baf.svg"}
   ], inputLabel:"Nomor Kontrak / Perjanjian", fee:3000},
   bpjs: {label:"BPJS Kesehatan", ic:"🛡️", providers:[
-    {name:"BPJS Kesehatan Keluarga", bg:"#00954c", fg:"#ffffff", initials:"BPJS"}
+    {name:"BPJS Kesehatan Keluarga", logo:"assets/logos/bpjs.svg"}
   ], inputLabel:"Nomor Kartu BPJS", fee:2500},
   tv: {label:"TV Kabel & Internet", ic:"📺", providers:[
-    {name:"Indihome", bg:"#e2001a", fg:"#ffffff", initials:"IH"},
-    {name:"MNC Play", bg:"#003399", fg:"#ffffff", initials:"MNC"},
-    {name:"First Media", bg:"#00a651", fg:"#ffffff", initials:"FM"},
-    {name:"Transvision", bg:"#f7941e", fg:"#ffffff", initials:"TV"}
+    {name:"Indihome", logo:"assets/logos/indihome.svg"},
+    {name:"MNC Play", logo:"assets/logos/mnc.svg"},
+    {name:"First Media", logo:"assets/logos/firstmedia.svg"},
+    {name:"Transvision", logo:"assets/logos/transvision.svg"}
   ], inputLabel:"Nomor Pelanggan", fee:2500}
 };
 
@@ -449,7 +449,7 @@ function screenBillsProvider(){
   var cat = BILL_CATEGORIES[UI.flow.cat];
   if(!cat) return screenBillsHub();
   var rows = cat.providers.map(function(p){
-    return '<div class="category-row" onclick="pickBillProvider(\'' + p.name.replace(/'/g,"\\'") + '\')"><div class="ic" style="background:' + p.bg + ';color:' + p.fg + ';font-size:11.5px;font-weight:800;letter-spacing:.02em;">' + p.initials + '</div><div class="info"><strong>' + p.name + '</strong></div><div class="chev">›</div></div>';
+    return '<div class="category-row" onclick="pickBillProvider(\'' + p.name.replace(/'/g,"\'") + '\')"><div class="ic" style="background:transparent;padding:0;display:flex;align-items:center;justify-content:center;"><img src="' + p.logo + '" alt="' + p.name + '" style="width:42px;height:42px;object-fit:contain;"></div><div class="info"><strong>' + p.name + '</strong></div><div class="chev">›</div></div>';
   }).join("");
   return (
     '<div class="topbar on-primary"><button class="back-btn" onclick="go(\'billsHub\')">←</button><h1>' + cat.label + '</h1></div>' +
